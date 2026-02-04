@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Walentynka dla Patiś 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      width: 92%;
+      max-width: 360px;
+      padding: 20px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #e63946;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 16px;
+      color: #333;
+      min-height: 36px;
+      margin-bottom: 10px;
+    }
+
+    img {
+      width: 100%;
+      max-width: 240px;
+      max-height: 170px;
+      object-fit: contain;
+      border-radius: 14px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 15px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      font-size: 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 110px;
+    }
+
+    #yesBtn {
+      background-color: #e63946;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ced4da;
+      color: #333;
+    }
+
+    /* 💕 SERDUSZKA */
+    .heart {
+      position: absolute;
+      font-size: 16px;
+      animation: floatUp linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Czy zostaniesz moją walentynką Patiś? 💖🐻</h1>
+    <h2 id="questionText">Obiecuję dużo miłości 😇💞</h2>
+
+    <img src="https://thumbs.dreamstime.com/b/charming-brown-teddy-bear-eyes-wide-affection-gently-cradles-large-coral-heart-small-hearts-float-nearby-adding-to-375327672.jpg"
+         alt="Miś z serduszkiem">
+
+    <div class="buttons">
+      <button id="yesBtn">TAK 💘</button>
+      <button id="noBtn">NIE 💔</button>
+    </div>
+  </div>
+
+  <script>
+    const noTexts = [
+      "Naprawdę nie? 🥺",
+      "Na pewno? 😢",
+      "będę płakać 😭",
+      "serce mi pęka 💔"
+    ];
+
+    let noClickCount = 0;
+    let yesScale = 1;
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const questionText = document.getElementById("questionText");
+
+    // ❌ BRAK UCIEKANIA — tylko klik
+    noBtn.addEventListener("click", () => {
+      if (noClickCount < noTexts.length) {
+        questionText.textContent = noTexts[noClickCount];
+        noClickCount++;
+      }
+
+      yesScale += 0.25;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      questionText.textContent = "WIEDZIAŁEM!!! 💍💖 Kocham Cię Patiś 🐻✨";
+      noBtn.style.display = "none";
+      yesBtn.style.transform = "scale(1.25)";
+    });
+
+    // 💕 SERDUSZKA
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "0px";
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 600);
+  </script>
+
+</body>
+</html>
